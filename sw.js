@@ -1,6 +1,6 @@
-// Offline support: precache the app and every theme listed in themes/themes.json,
-// then serve same-origin requests from the cache while refreshing it in the
-// background (stale-while-revalidate). Bump VERSION when core files change.
+// Offline support: precache the app and every theme listed in themes/themes.json.
+// Requests go to the network first and fall back to the cache when offline.
+// Bump VERSION when the CORE file list changes.
 const VERSION = 'v1';
 const CACHE = `math-facts-flip-${VERSION}`;
 
@@ -69,15 +69,20 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(request, { ignoreSearch: true });
-    const refresh = fetch(request).then((res) => {
+    // Network first (so teacher changes show up right away when online), with a
+    // short timeout, then fall back to the cached copy when offline or slow.
+    const network = fetch(request).then((res) => {
       if (res.ok) cache.put(request, res.clone());
       return res;
-    }).catch(() => null);
-    if (cached) {
-      event.waitUntil(refresh);
-      return cached;
-    }
-    return (await refresh) ?? (request.mode === 'navigate' ? cache.match('index.html') : Response.error());
+    });
+    const timeout = new Promise((resolve) => setTimeout(resolve, 3000, null));
+    try {
+      const res = await Promise.race([network, timeout]);
+      if (res) return res;
+    } catch { /* offline */ }
+    const cached = await cache.match(request, { ignoreSearch: true })
+      ?? (request.mode === 'navigate' ? await cache.match('index.html') : null);
+    if (cached) return cached;
+    return network.catch(() => Response.error());
   })());
 });

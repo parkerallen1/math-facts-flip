@@ -224,8 +224,9 @@ export function recordRound(progress, setNumber, roundId, result) {
 
   const times = set.times[roundId];
   if (Number.isFinite(timeMs)) {
-    times.latest = timeMs;
-    if (score === total && (times.best === null || timeMs < times.best)) times.best = timeMs;
+    const ms = Math.round(timeMs);
+    times.latest = ms;
+    if (score === total && (times.best === null || ms < times.best)) times.best = ms;
   }
   return next;
 }

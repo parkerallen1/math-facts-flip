@@ -74,7 +74,8 @@ function applyTheme(theme) {
   root.setProperty('--on-accent', theme.colors.onAccent);
   root.setProperty('--accent-text', theme.colors.accentText);
   root.setProperty('--soft', theme.colors.soft);
-  root.setProperty('--card-back', theme.cardBackUrl ? `url("${theme.cardBackUrl}")` : 'none');
+  // absolute URL: a relative url() in a custom property resolves against the stylesheet
+  root.setProperty('--card-back', theme.cardBackUrl ? `url("${new URL(theme.cardBackUrl, document.baseURI).href}")` : 'none');
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.colors.accent);
 }
 
@@ -86,8 +87,12 @@ function themeById(id) {
 let cleanup = [];
 function onLeave(fn) { cleanup.push(fn); }
 
-function show(screen, build, { title, focus } = {}) {
+/** Run the previous screen's cleanups. Every show*() calls this first. */
+function leave() {
   for (const fn of cleanup.splice(0)) { try { fn(); } catch { /* ignore */ } }
+}
+
+function show(screen, build, { title, focus } = {}) {
   state.screen = screen;
   app.replaceChildren(build());
   document.title = title ? `${title} · Math Facts Flip` : 'Math Facts Flip';
@@ -105,6 +110,7 @@ const heading = (level, text, attrs = {}) => h(`h${level}`, { tabindex: '-1', ..
 
 // ---------- Start screen ----------
 function showStart() {
+  leave();
   let chosen = state.theme?.id ?? null;
   const startBtn = h('button', {
     type: 'button', class: 'btn btn-primary btn-big', id: 'start-btn',
@@ -135,8 +141,7 @@ function showStart() {
 
   show('start', () => h('section', { 'aria-labelledby': 'start-title' },
     h('div', { class: 'start-head' },
-      heading(1, 'Pick your theme', { id: 'start-title' }),
-      h('p', { text: 'Choose the pictures you like. You can change it later.' })),
+      heading(1, 'Pick your theme', { id: 'start-title' })),
     h('div', { class: 'theme-grid', role: 'group', 'aria-label': 'Themes' }, tiles),
     h('div', { class: 'row center' }, startBtn),
   ), { title: 'Pick a theme', focus: chosen ? '#start-btn' : '.theme-tile' });
@@ -144,6 +149,7 @@ function showStart() {
 
 // ---------- Set picker ----------
 function showPicker() {
+  leave();
   const passed = passedCount(state.progress);
   show('picker', () => h('section', {},
     h('div', { class: 'picker-head' },
@@ -174,6 +180,7 @@ function roundInfo(sp, round) {
 }
 
 function showSet(setNumber) {
+  leave();
   const sp = state.progress.sets[setNumber];
   const next = suggestedRound(sp);
   show('set', () => h('section', {},
@@ -207,10 +214,12 @@ function readItButton() {
 
 function factEl(fact, withAnswer, { question = false } = {}) {
   const text = question ? `${factText(fact)} = ?` : factText(fact, withAnswer);
-  return h('span', { class: `fact${text.length > 9 ? ' is-long' : ''}`, text });
+  const size = text.length >= 12 ? ' is-xlong' : text.length > 9 ? ' is-long' : '';
+  return h('span', { class: `fact${size}`, text });
 }
 
 function showRound(setNumber, roundId) {
+  leave();
   const round = getRound(roundId);
   const facts = factsForRound(setNumber, roundId);
   const isTest = round.kind === 'test';
@@ -402,6 +411,7 @@ const OUTCOME_TEXT = {
 };
 
 function showResults({ setNumber, roundId, score, total, missed, timeMs, newlyPassed }) {
+  leave();
   const round = getRound(roundId);
   const outcome = resultOutcome(roundId, score ?? 0, total);
   const text = OUTCOME_TEXT[outcome](round, setNumber);
@@ -411,7 +421,7 @@ function showResults({ setNumber, roundId, score, total, missed, timeMs, newlyPa
   const passed = outcome === 'passed';
 
   const btn = (label, onclick, primary = false) =>
-    h('button', { type: 'button', class: `btn btn-big${primary ? ' btn-primary' : ''}`, onclick }, label);
+    h('button', { type: 'button', class: `btn${primary ? ' btn-primary' : ''}`, onclick }, label);
   const actions = [];
   if (outcome === 'practiceDone') {
     actions.push(btn(`Next: ${getRound(nextId).label}`, () => showRound(setNumber, nextId), true));
@@ -424,7 +434,7 @@ function showResults({ setNumber, roundId, score, total, missed, timeMs, newlyPa
     actions.push(btn('Back to practice', () => showRound(setNumber, 'practice1')));
   } else {
     actions.push(btn('Pick another set', showPicker, true));
-    actions.push(btn('Try again', () => showRound(setNumber, roundId)));
+    actions.push(btn('My Progress', showProgress));
   }
   if (outcome !== 'passed') actions.push(btn('Pick set', showPicker));
 
@@ -463,6 +473,7 @@ function showResults({ setNumber, roundId, score, total, missed, timeMs, newlyPa
 
 // ---------- My Progress ----------
 function showProgress() {
+  leave();
   const rows = SET_NUMBERS.map((n) => {
     const s = state.progress.sets[n];
     const dash = h('span', { class: 'muted', text: '–' });
@@ -500,6 +511,7 @@ function formatDate(iso) {
 
 // ---------- Settings ----------
 function showSettings() {
+  leave();
   const toggle = (key, label, help) => {
     const id = `set-${key}`;
     const box = h('input', { type: 'checkbox', class: 'switch', id, role: 'switch' });

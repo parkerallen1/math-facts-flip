@@ -46,7 +46,7 @@ npm test
 - **Reset progress:** press and hold the logo (top left) for 3 seconds, then confirm.
   With the keyboard, focus the logo and hold `Space` or `Enter`.
 - After changing files on the server, students get the new version the next time the app is
-  opened online (it updates in the background, then on the following launch).
+  opened online. Offline, the last copy they loaded is used.
 
 ## Code layout
 

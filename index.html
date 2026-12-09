@@ -45,10 +45,11 @@
 
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">
-      <h2 id="reset-title">Teacher reset</h2>
+      <h2 id="reset-title" tabindex="-1" autofocus>Teacher reset</h2>
+      <!-- focus starts on the heading so a still-held Space/Enter key can't press a button -->
       <p>Clear all stars, scores and times on this Chromebook? Theme and settings stay. This can’t be undone.</p>
       <div class="row">
-        <button value="cancel" class="btn" autofocus>Cancel</button>
+        <button value="cancel" class="btn">Cancel</button>
         <button value="reset" class="btn btn-danger">Clear progress</button>
       </div>
     </form>
