@@ -1,6 +1,6 @@
 # Math Facts Flip
 
-Multiplication facts (1–12) practice for PJ's students at Hope Technology School.
+Multiplication facts (1–12) practice for students on school Chromebooks.
 Goal: automaticity — recalling facts quickly so working memory is free for harder problem solving.
 
 - Static web app: plain HTML, CSS and JavaScript modules. **No build step, no dependencies.**
@@ -23,6 +23,9 @@ Keyboard: `Tab` moves between buttons, `Space`/`Enter` flips the card or presses
 `Enter` checks a typed answer.
 
 ## Running it
+
+Live: **https://parkerallen1.github.io/math-facts-flip/** (GitHub Pages, deployed from `main`;
+every push goes live in a minute or two).
 
 It must be served over http(s) (not opened as a `file://`), because it uses JavaScript modules
 and a service worker. Any static host works — e.g. GitHub Pages, or locally:
