@@ -1,0 +1,31 @@
+{
+  "name": "Basketball",
+  "description": "Hoops, swishes and court action",
+  "colors": {
+    "accent": "#c2410c",
+    "onAccent": "#ffffff",
+    "accentText": "#9a3412",
+    "soft": "#fff7ed"
+  },
+  "tile": "tile.svg",
+  "cardBack": "card-back.svg",
+  "cheerImages": [
+    "cheer-1.svg",
+    "cheer-2.svg",
+    "cheer-3.svg"
+  ],
+  "celebrationImage": "celebrate.svg",
+  "cheers": [
+    "Nothing but net!",
+    "Swish",
+    "Bucket",
+    "Slam dunk answer",
+    "Buzzer beater",
+    "Count it",
+    "Easy two points",
+    "Hoop dreams",
+    "Fast break",
+    "On the board"
+  ],
+  "sound": "swish"
+}

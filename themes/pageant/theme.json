@@ -1,0 +1,31 @@
+{
+  "name": "Pageant",
+  "description": "Crowns, sashes and stage sparkle",
+  "colors": {
+    "accent": "#a21caf",
+    "onAccent": "#ffffff",
+    "accentText": "#86198f",
+    "soft": "#fdf4ff"
+  },
+  "tile": "tile.svg",
+  "cardBack": "card-back.svg",
+  "cheerImages": [
+    "cheer-1.svg",
+    "cheer-2.svg",
+    "cheer-3.svg"
+  ],
+  "celebrationImage": "celebrate.svg",
+  "cheers": [
+    "Crowning moment!",
+    "Stage-ready",
+    "Sparkling answer",
+    "Poise and precision",
+    "Runway perfect",
+    "Shine on",
+    "Crown-worthy",
+    "Spotlight on you",
+    "Absolutely radiant",
+    "Standing ovation"
+  ],
+  "sound": "sparkle"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Classic",
+  "description": "Calm blue stars and checkmarks",
+  "colors": {
+    "accent": "#1d4ed8",
+    "onAccent": "#ffffff",
+    "accentText": "#1e3a8a",
+    "soft": "#eff6ff"
+  },
+  "tile": "tile.svg",
+  "cardBack": "card-back.svg",
+  "cheerImages": [
+    "cheer-1.svg",
+    "cheer-2.svg",
+    "cheer-3.svg"
+  ],
+  "celebrationImage": "celebrate.svg",
+  "cheers": [
+    "Nice work",
+    "You got it",
+    "Star student",
+    "Right on target",
+    "Well done",
+    "Great thinking",
+    "Spot on",
+    "Keep it up",
+    "That is correct",
+    "Excellent"
+  ],
+  "sound": "chime"
+}

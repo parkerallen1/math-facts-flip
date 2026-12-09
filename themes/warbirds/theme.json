@@ -1,0 +1,31 @@
+{
+  "name": "WWII Planes",
+  "description": "Vintage propeller planes and airfields",
+  "colors": {
+    "accent": "#4d5a1f",
+    "onAccent": "#ffffff",
+    "accentText": "#3f4a17",
+    "soft": "#f7f5e6"
+  },
+  "tile": "tile.svg",
+  "cardBack": "card-back.svg",
+  "cheerImages": [
+    "cheer-1.svg",
+    "cheer-2.svg",
+    "cheer-3.svg"
+  ],
+  "celebrationImage": "celebrate.svg",
+  "cheers": [
+    "Cleared for takeoff!",
+    "Smooth landing",
+    "Wings level",
+    "Mission accomplished",
+    "Full throttle",
+    "Tailwind today",
+    "Perfect approach",
+    "Ace pilot",
+    "Chocks away",
+    "Right on course"
+  ],
+  "sound": "propeller"
+}
