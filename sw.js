@@ -1,7 +1,7 @@
 // Offline support: precache the app and every theme listed in themes/themes.json.
 // Requests go to the network first and fall back to the cache when offline.
 // Bump VERSION when the CORE file list changes.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `math-facts-flip-${VERSION}`;
 
 const CORE = [
@@ -34,7 +34,7 @@ async function themeFiles() {
       files.push(`${base}theme.json`);
       try {
         const t = await (await fetch(`${base}theme.json`, { cache: 'no-cache' })).json();
-        for (const f of [t.tile, t.cardBack, t.celebrationImage, t.soundFile, ...(t.cheerImages ?? [])]) {
+        for (const f of [t.tile, t.cardBack, t.celebrationImage, t.soundFile, t.credits, ...(t.cheerImages ?? [])]) {
           if (typeof f === 'string' && !f.includes('..') && !f.includes('/')) files.push(base + encodeURIComponent(f));
         }
       } catch { /* skip a broken theme */ }

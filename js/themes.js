@@ -14,12 +14,14 @@ const FALLBACK = {
   cheers: ['Great job!', 'You got it!', 'Nice work!', 'Keep going!'],
   sound: 'chime',
   soundUrl: null,
+  credits: [],
 };
 
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const SAFE_ID = /^[a-z0-9][a-z0-9_-]*$/i;
 const SAFE_FILE = /^[\w][\w .-]*\.(svg|png|jpe?g|webp|gif|avif)$/i;
 const SAFE_SOUND_FILE = /^[\w][\w .-]*\.(mp3|ogg|wav|m4a)$/i;
+const SAFE_JSON_FILE = /^[\w][\w .-]*\.json$/i;
 
 function fileUrl(id, file, pattern = SAFE_FILE) {
   if (typeof file !== 'string' || !pattern.test(file) || file.includes('..')) return null;
@@ -53,7 +55,24 @@ export function normalizeTheme(id, raw) {
     cheers: cheers.length ? cheers : FALLBACK.cheers,
     sound: typeof r.sound === 'string' ? r.sound : 'chime',
     soundUrl: fileUrl(id, r.soundFile, SAFE_SOUND_FILE),
+    credits: [],
   };
+}
+
+const httpsUrl = (v) => (typeof v === 'string' && /^https:\/\/[^\s"<>]+$/.test(v) ? v : '');
+
+/** Optional credits file named by theme.json's "credits" field: [{ file, title, author, license, licenseUrl, source, changes }] */
+export function normalizeCredits(id, raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((c) => c && typeof c === 'object').map((c) => ({
+    thumbUrl: fileUrl(id, c.file),
+    title: cleanText(c.title, 120, 'Photo'),
+    author: cleanText(c.author, 120, 'Unknown'),
+    license: cleanText(c.license, 40, ''),
+    licenseUrl: httpsUrl(c.licenseUrl),
+    source: httpsUrl(c.source),
+    changes: cleanText(c.changes, 80, ''),
+  }));
 }
 
 async function getJson(url) {
@@ -73,7 +92,13 @@ export async function loadThemes() {
   }
   const loaded = await Promise.all(ids.map(async (id) => {
     try {
-      return normalizeTheme(id, await getJson(`themes/${id}/theme.json`));
+      const raw = await getJson(`themes/${id}/theme.json`);
+      const theme = normalizeTheme(id, raw);
+      const creditsUrl = fileUrl(id, raw?.credits, SAFE_JSON_FILE);
+      if (creditsUrl) {
+        try { theme.credits = normalizeCredits(id, await getJson(creditsUrl)); } catch { /* bad credits file */ }
+      }
+      return theme;
     } catch {
       return null;
     }

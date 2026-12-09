@@ -11,6 +11,8 @@ import { playCheer } from './sound.js';
 import { launchConfetti } from './confetti.js';
 
 const app = document.getElementById('app');
+/** How long a correct answer (and its cheer photo) stays up before the next fact. */
+const CORRECT_HOLD_MS = 2000;
 const live = document.getElementById('live');
 
 const state = {
@@ -260,9 +262,15 @@ function showRound(setNumber, roundId) {
     dots.setAttribute('aria-label', `Fact ${index + 1} of ${facts.length}`);
   }
 
+  // Warm the cache so cheer photos appear instantly.
+  for (const url of state.theme.cheerImageUrls) { const im = new Image(); im.src = url; }
+  let lastImg = null;
+
   function showCheer() {
     const theme = state.theme;
-    const img = pick(theme.cheerImageUrls);
+    const choices = theme.cheerImageUrls.filter((u) => u !== lastImg);
+    const img = pick(choices.length ? choices : theme.cheerImageUrls);
+    lastImg = img;
     cheerSlot.replaceChildren(h('div', { class: 'cheer' },
       img ? h('img', { src: img, alt: '' }) : null,
       h('span', { text: pick(theme.cheers) })));
@@ -347,7 +355,7 @@ function showRound(setNumber, roundId) {
       announce(`Correct! ${factSpeech(fact, true)}`);
       checkBtn.disabled = true;
       hint.replaceChildren('Nice!');
-      timers.push(setTimeout(goNext, 1000));
+      timers.push(setTimeout(goNext, CORRECT_HOLD_MS));
     } else {
       card.className = 'test-card is-reveal';
       card.replaceChildren(h('div', { class: 'stack' },
@@ -533,7 +541,33 @@ function showSettings() {
       h('span', {}, h('span', { class: 's-label', text: 'Theme' }), h('br'),
         h('span', { class: 's-help', text: `Now: ${state.theme.name}` })),
       h('button', { type: 'button', class: 'btn', onclick: showStart }, 'Change theme')),
+    h('div', { class: 'setting', style: 'cursor:default' },
+      h('span', {}, h('span', { class: 's-label', text: 'Photo credits' }), h('br'),
+        h('span', { class: 's-help', text: 'Who took the photos, and their licenses.' })),
+      h('button', { type: 'button', class: 'btn', onclick: showCredits }, 'Show credits')),
   ), { title: 'Settings' });
+}
+
+// ---------- Photo credits ----------
+function showCredits() {
+  leave();
+  const sections = state.themes.filter((t) => t.credits.length).map((t) => h('section', { class: 'credits-theme' },
+    h('h2', { text: t.name }),
+    h('ul', { class: 'credits-list' }, t.credits.map((c) => h('li', {},
+      c.thumbUrl ? h('img', { src: c.thumbUrl, alt: '', loading: 'lazy' }) : null,
+      h('span', {},
+        c.source ? h('a', { href: c.source, target: '_blank', rel: 'noopener noreferrer', text: c.title }) : c.title,
+        h('br'),
+        `Photo: ${c.author} · `,
+        c.licenseUrl ? h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener noreferrer', text: c.license }) : c.license,
+        c.changes ? ` · ${c.changes}` : '',
+        ' · via Wikimedia Commons'))))));
+  show('settings', () => h('section', { class: 'credits' },
+    heading(1, 'Photo credits'),
+    h('p', { class: 'muted', text: 'Thank you to these photographers for sharing their work with free licenses.' }),
+    sections.length ? sections : h('p', { text: 'No photos yet.' }),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: showSettings }, '← Settings')),
+  ), { title: 'Photo credits' });
 }
 
 // ---------- Teacher reset (hold logo 3 s) ----------
