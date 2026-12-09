@@ -46,6 +46,9 @@ npm test
   phrases, sound) and images you can swap for your own. See the README inside each theme folder.
   To add a new theme: copy a folder, edit its `theme.json`, and add the folder name to
   `themes/themes.json`.
+- **Photos:** the interest themes use freely licensed photos from Wikimedia Commons. Credits are in
+  [`CREDITS.md`](CREDITS.md), in each theme's README and `credits.json`, and in the app under
+  Settings → Photo credits. If you add your own photos, add a line to that theme's `credits.json`.
 - **Reset progress:** press and hold the logo (top left) for 3 seconds, then confirm.
   With the keyboard, focus the logo and hold `Space` or `Enter`.
 - After changing files on the server, students get the new version the next time the app is

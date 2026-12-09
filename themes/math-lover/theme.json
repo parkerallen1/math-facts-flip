@@ -7,14 +7,17 @@
     "accentText": "#312e81",
     "soft": "#f0fdfa"
   },
-  "tile": "tile.svg",
+  "tile": "photo-01.jpg",
   "cardBack": "card-back.svg",
   "cheerImages": [
-    "cheer-1.svg",
-    "cheer-2.svg",
-    "cheer-3.svg"
+    "photo-01.jpg",
+    "photo-02.jpg",
+    "photo-03.jpg",
+    "photo-04.jpg",
+    "photo-05.jpg",
+    "photo-06.jpg"
   ],
-  "celebrationImage": "celebrate.svg",
+  "celebrationImage": "photo-03.jpg",
   "cheers": [
     "6 is a perfect number!",
     "Prime time",
@@ -26,5 +29,6 @@
     "Fibonacci approves",
     "Zero to hero"
   ],
-  "sound": "arpeggio"
+  "sound": "arpeggio",
+  "credits": "credits.json"
 }

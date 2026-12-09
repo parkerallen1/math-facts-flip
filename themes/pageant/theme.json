@@ -7,14 +7,21 @@
     "accentText": "#86198f",
     "soft": "#fdf4ff"
   },
-  "tile": "tile.svg",
+  "tile": "photo-01.jpg",
   "cardBack": "card-back.svg",
   "cheerImages": [
-    "cheer-1.svg",
-    "cheer-2.svg",
-    "cheer-3.svg"
+    "photo-01.jpg",
+    "photo-02.jpg",
+    "photo-03.jpg",
+    "photo-04.jpg",
+    "photo-05.jpg",
+    "photo-06.jpg",
+    "photo-07.jpg",
+    "photo-08.jpg",
+    "photo-09.jpg",
+    "photo-10.jpg"
   ],
-  "celebrationImage": "celebrate.svg",
+  "celebrationImage": "photo-02.jpg",
   "cheers": [
     "Crowning moment!",
     "Stage-ready",
@@ -27,5 +34,6 @@
     "Absolutely radiant",
     "Standing ovation"
   ],
-  "sound": "sparkle"
+  "sound": "sparkle",
+  "credits": "credits.json"
 }

@@ -7,14 +7,17 @@
     "accentText": "#115e59",
     "soft": "#fffbeb"
   },
-  "tile": "tile.svg",
+  "tile": "photo-04.jpg",
   "cardBack": "card-back.svg",
   "cheerImages": [
-    "cheer-1.svg",
-    "cheer-2.svg",
-    "cheer-3.svg"
+    "photo-01.jpg",
+    "photo-02.jpg",
+    "photo-03.jpg",
+    "photo-04.jpg",
+    "photo-05.jpg",
+    "photo-06.jpg"
   ],
-  "celebrationImage": "celebrate.svg",
+  "celebrationImage": "photo-01.jpg",
   "cheers": [
     "Chill and correct!",
     "Zen master",
@@ -26,5 +29,6 @@
     "Nailed it, nice and easy",
     "Cozy brain power"
   ],
-  "sound": "bubbles"
+  "sound": "bubbles",
+  "credits": "credits.json"
 }
